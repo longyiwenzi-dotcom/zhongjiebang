@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 基本信息 -->
+  <input placeholder="小区名称" bindinput="onCommunityInput" />
+  <input placeholder="面积（㎡）" bindinput="onAreaInput" />
+  <input placeholder="楼层" bindinput="onFloorInput" />
+  <input placeholder="朝向（如：南）" bindinput="onOrientationInput" />
+
+  <!-- 租售类型 -->
+  <radio-group bindchange="onTypeChange">
+    <label><radio value="sale" />仅出售</label>
+    <label><radio value="rent" />仅出租</label>
+    <label><radio value="both" />租售</label>
+  </radio-group>
+
+  <!-- 出租价格（条件显示） -->
+  <view wx:if="{{type=='rent' || type=='both'}}">
+    <input placeholder="出租价格/月" bindinput="onRentPriceInput" />
+  </view>
+
+  <!-- 出售价格（条件显示） -->
+  <view wx:if="{{type=='sale' || type=='both'}}">
+    <input placeholder="出售价格（万）" bindinput="onSalePriceInput" />
+  </view>
+
+  <!-- 价格可谈 -->
+  <checkbox-group bindchange="onNegotiableChange">
+    <label><checkbox value="1" />价格可谈</label>
+  </checkbox-group>
+
+  <!-- 付款方式（仅出租可见） -->
+  <view wx:if="{{type=='rent' || type=='both'}}">
+    <checkbox-group bindchange="onPayChange">
+      <label><checkbox value="押一付一" />押一付一</label>
+      <label><checkbox value="押一付三" />押一付三</label>
+      <label><checkbox value="半年付" />半年付</label>
+      <label><checkbox value="年付" />年付</label>
+    </checkbox-group>
+  </view>
+
+  <!-- 电梯房 -->
+  <checkbox-group bindchange="onElevatorChange">
+    <label><checkbox value="1" />是否为电梯房</label>
+  </checkbox-group>
+
+  <!-- 户型选择 -->
+  <!-- 户型选择（两行，每行两个） -->
+	<view class="layout-grid">
+  <view class="layout-item">
+    <picker range="{{numList}}" value="{{room-1}}" bindchange="setRoom">
+      <view class="box">{{room}}室</view>
+    </picker>
+  </view>
+  <view class="layout-item">
+    <picker range="{{numList}}" value="{{hall-1}}" bindchange="setHall">
+      <view class="box">{{hall}}厅</view>
+    </picker>
+  </view>
+  <view class="layout-item">
+    <picker range="{{numList}}" value="{{kitchen-1}}" bindchange="setKitchen">
+      <view class="box">{{kitchen}}厨</view>
+    </picker>
+  </view>
+  <view class="layout-item">
+    <picker range="{{numList}}" value="{{bath-1}}" bindchange="setBath">
+      <view class="box">{{bath}}卫</view>
+    </picker>
+  </view>
+</view>
+
+  <button bindtap="submit">提交房源</button>
+</view>

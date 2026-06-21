@@ -1,0 +1,4 @@
+<view class="container">
+  <button bindtap="goRent">找出租房源</button>
+  <button bindtap="goSale">找出售房源</button>
+</view>

@@ -1,0 +1,10 @@
+<view class="container">
+  <!-- 标题 -->
+  <view class="title">中介帮</view>
+
+  <!-- 功能入口 -->
+  <view class="btn-group">
+    <button bindtap="goList">找房源</button>
+    <button bindtap="goAdd">录入房源</button>
+  </view>
+</view>

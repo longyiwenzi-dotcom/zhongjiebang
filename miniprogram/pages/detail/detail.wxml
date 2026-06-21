@@ -1,0 +1,19 @@
+<view wx:if="{{house}}" class="container">
+  <view class="title">{{house.community}}</view>
+  <view class="row">户型：{{house.layout.room}}室{{house.layout.hall}}厅{{house.layout.kitchen}}厨{{house.layout.bath}}卫</view>
+  <view class="row">面积：{{house.area}}㎡</view>
+  <view class="row">楼层：{{house.floor}}</view>
+  <view class="row">朝向：{{house.orientation}}</view>
+  <view class="row">电梯：{{house.elevator ? '有' : '无'}}</view>
+  <view class="row" wx:if="{{house.type === 'rent' || house.type === 'both'}}">
+    租金：{{house.price.rent}}元/月
+  </view>
+  <view class="row" wx:if="{{house.type === 'sale' || house.type === 'both'}}">
+    售价：{{house.price.sale}}万
+  </view>
+  <view class="row">价格可谈：{{house.negotiable ? '是' : '否'}}</view>
+  <view wx:if="{{(house.type === 'rent' || house.type === 'both') && house.payMethods.length}}">
+    付款方式：{{house.payMethods.join('、')}}
+  </view>
+</view>
+<view wx:else class="empty">房源不存在</view>

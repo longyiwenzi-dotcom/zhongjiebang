@@ -1,0 +1,11 @@
+/* 全局按钮：蓝底白字 */
+button {
+  background-color: #007aff;
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+}
+
+button::after {
+  border: none;
+}

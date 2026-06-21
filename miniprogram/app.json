@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/list/list",
+    "pages/detail/detail",
+    "pages/add/add",
+    "pages/search/search"
+  ],
+  "window": {
+    "navigationBarTitleText": "中介帮",
+    "navigationBarTextStyle": "black"
+  }
+}

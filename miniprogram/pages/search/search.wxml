@@ -1,0 +1,118 @@
+<view class="container">
+  <!-- 出租/出售切换按钮（始终蓝底白字） -->
+  <view class="type-btn" bindtap="toggleType">
+    {{type == 'rent' ? '出租  点击切换' : '出售  点击切换'}}
+  </view>
+
+  <!-- 小区输入 -->
+  <input placeholder="小区名称" bindinput="setCommunity" class="input"/>
+
+  <!-- 面积区间 -->
+  <view class="block" bindtap="openArea">面积：{{minArea}} - {{maxArea}} ㎡</view>
+
+  <!-- 楼层区间 -->
+  <view class="block" bindtap="openFloor">楼层：{{minFloor}} - {{maxFloor}} 层</view>
+
+  <!-- 户型 -->
+  <view class="block" bindtap="openRoom">户型：{{room}}室{{hall}}厅{{kitchen}}厨{{bath}}卫</view>
+
+  <!-- 电梯 -->
+  <view class="block" bindtap="toggleElevator">电梯：{{elevator ? '有' : '无'}}</view>
+
+  <!-- 朝向 -->
+  <view class="block" bindtap="openOrientation">
+    朝向：{{selectedOrientations.length ? selectedOrientations.join(' ') : '不限'}}
+  </view>
+
+  <!-- 搜索按钮 -->
+  <button bindtap="doSearch">搜索房源</button>
+
+  <!-- ==================== 遮罩层 ==================== -->
+  <view wx:if="{{showPopup}}" class="mask" bindtap="closePopup"></view>
+
+  <!-- ==================== 面积弹窗 ==================== -->
+	<view wx:if="{{showArea}}" class="popup">
+  <view class="popup-title">面积范围（㎡）</view>
+  <view class="input-row">
+    <text>最小：</text>
+    <input class="num-input" type="number" value="{{minArea}}" bindinput="onMinAreaInput" placeholder="0"/>
+  </view>
+  <view class="input-row">
+    <text>最大：</text>
+    <input class="num-input" type="number" value="{{maxArea}}" bindinput="onMaxAreaInput" placeholder="500"/>
+  </view>
+  <button bindtap="closePopup">确定</button>
+</view>
+
+  <!-- ==================== 楼层弹窗 ==================== -->
+	<view wx:if="{{showFloor}}" class="popup">
+  <view class="popup-title">楼层范围</view>
+  <view class="input-row">
+    <text>最低：</text>
+    <input class="num-input" type="number" value="{{minFloor}}" bindinput="onMinFloorInput" placeholder="0"/>
+  </view>
+  <view class="input-row">
+    <text>最高：</text>
+    <input class="num-input" type="number" value="{{maxFloor}}" bindinput="onMaxFloorInput" placeholder="50"/>
+  </view>
+  <button bindtap="closePopup">确定</button>
+</view>
+
+  <!-- ==================== 户型弹窗 ==================== -->
+  <view wx:if="{{showRoom}}" class="popup">
+    <view class="popup-title">选择户型</view>
+    <view class="layout-row">
+      <view class="row">
+        <text class="label">室</text>
+        <picker range="{{numList}}" value="{{room-1}}" bindchange="setRoom">
+          <view class="box">{{room}}</view>
+        </picker>
+      </view>
+      <view class="row">
+        <text class="label">厅</text>
+        <picker range="{{numList}}" value="{{hall-1}}" bindchange="setHall">
+          <view class="box">{{hall}}</view>
+        </picker>
+      </view>
+      <view class="row">
+        <text class="label">厨</text>
+        <picker range="{{numList}}" value="{{kitchen-1}}" bindchange="setKitchen">
+          <view class="box">{{kitchen}}</view>
+        </picker>
+      </view>
+      <view class="row">
+        <text class="label">卫</text>
+        <picker range="{{numList}}" value="{{bath-1}}" bindchange="setBath">
+          <view class="box">{{bath}}</view>
+        </picker>
+      </view>
+    </view>
+    <button bindtap="closePopup">确定</button>
+  </view>
+
+  <!-- ==================== 朝向弹窗（罗盘布局） ==================== -->
+  <view wx:if="{{showOrientation}}" class="popup">
+    <view class="popup-title">选择朝向（可多选）</view>
+    <view class="compass-grid">
+      <!-- 上北下南左西右东，中间留空 -->
+      <view class="dir-item northwest" data-item="西北" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('西北') ? 'active' : ''}}">西北</view>
+      <view class="dir-item north" data-item="北" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('北') ? 'active' : ''}}">北</view>
+      <view class="dir-item northeast" data-item="东北" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('东北') ? 'active' : ''}}">东北</view>
+      <view class="dir-item west" data-item="西" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('西') ? 'active' : ''}}">西</view>
+      <view class="dir-item center-dot"></view>  <!-- 占位 -->
+      <view class="dir-item east" data-item="东" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('东') ? 'active' : ''}}">东</view>
+      <view class="dir-item southwest" data-item="西南" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('西南') ? 'active' : ''}}">西南</view>
+      <view class="dir-item south" data-item="南" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('南') ? 'active' : ''}}">南</view>
+      <view class="dir-item southeast" data-item="东南" bindtap="toggleOrientation"
+            class="tag {{selectedOrientations.includes('东南') ? 'active' : ''}}">东南</view>
+    </view>
+    <button bindtap="closePopup">确定</button>
+  </view>
+</view>
